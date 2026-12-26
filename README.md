@@ -6,7 +6,7 @@ In India, a student who reaches the exam centre one minute after the gate closes
 
 ReachRight reads the admit card, doubts the map pin, works back from the gate-closing time and plans again when the morning goes wrong.
 
-**Live app:** added after deployment
+**Live app:** https://reachright-sage.vercel.app
 **Demo video:** added before submission
 
 No admit card is needed. Three invented samples are on the first page.
