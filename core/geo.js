@@ -21,6 +21,12 @@ export function inIndia(p) {
  */
 export function parsePin(text) {
   const s = decodeURIComponent(String(text || '').trim().replace(/%(?![0-9a-f]{2})/gi, '%25'));
+  // 25°36'41.0"N 85°07'29.9"E, which Google Maps shows for a dropped pin.
+  const dms = s.match(/(\d{1,2})°(\d{1,2})['′](\d{1,2}(?:\.\d+)?)["″]N[\s+,]+(\d{1,3})°(\d{1,2})['′](\d{1,2}(?:\.\d+)?)["″]E/);
+  if (dms && !/!3d/.test(s)) {
+    const [a, b, c, d, e, f] = dms.slice(1).map(Number), pt = { lat: +(a + b / 60 + c / 3600).toFixed(6), lon: +(d + e / 60 + f / 3600).toFixed(6) };
+    return inIndia(pt) ? pt : null;
+  }
   const pats = [
     /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
     /[?&](?:q|query|destination|ll|center)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/,
@@ -35,4 +41,9 @@ export function parsePin(text) {
     }
   }
   return null;
+}
+
+/** The Google Maps link inside a shared message such as "Patna College https://maps.app.goo.gl/abc". */
+export function mapsUrl(text) {
+  return String(text || '').match(/https:\/\/(?:maps\.app\.goo\.gl|goo\.gl|(?:www\.|maps\.)?google\.(?:com|co\.in))\/\S*/)?.[0] || null;
 }

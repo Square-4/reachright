@@ -20,6 +20,11 @@ const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-C
 
 const SHORT = new Set(['maps.app.goo.gl', 'goo.gl']);
 const isGoogle = (h) => SHORT.has(h) || /^(www\.|maps\.)?google\.(com|co\.in)$/.test(h);
+/**
+ * Links shared from a phone often hold only a place name and an id. The page behind them centres on the visitor, not on
+ * the place, and the id is up to 2 km off, so neither is used: a guessed pin would make the check meaningless.
+ */
+const NAME_ONLY = 'This link has the name of the place but not its location. In Google Maps, press and hold on the exact spot, copy the two numbers that appear, and paste them here.';
 /** Follow a shared Google Maps short link. Only Google hosts are ever requested. */
 async function openLink(url) {
   let u;
@@ -52,7 +57,7 @@ export async function POST(request) {
   }
   if (b.action === 'link') {
     const pin = await openLink(b.url).catch(() => null);
-    return pin ? json({ pin }) : json({ error: 'I could not find a location in that link. In Google Maps, press and hold on the place and copy the two numbers.' }, 422);
+    return pin ? json({ pin }) : json({ error: NAME_ONLY }, 422);
   }
   if (b.action === 'read') {
     try { return json(await readCard(b.image)); }

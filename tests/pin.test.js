@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { parsePin, km, shift } from '../core/geo.js';
+import { km, mapsUrl, parsePin, shift } from '../core/geo.js';
 import { checkPin, samePlace } from '../core/pin.js';
 
 test('reads pasted Google Maps links and coordinates', () => {
@@ -48,4 +48,11 @@ test('real colleges: no wrong pin is ever called consistent, no correct pin is c
     else { wrong++; assert.notEqual(status, 'consistent', `${c.name} ${p.label}`); }
   }
   assert.ok(wrong >= 100);
+});
+test('reads what phones really paste', () => {
+  assert.deepEqual(parsePin(`25°36'41.0"N 85°07'29.9"E`), { lat: 25.611389, lon: 85.124972 });
+  assert.deepEqual(parsePin('https://www.google.com/maps/place/25%C2%B036%2741.0%22N+85%C2%B007%2729.9%22E/data=x'), { lat: 25.611389, lon: 85.124972 });
+  assert.equal(mapsUrl('Patna College https://maps.app.goo.gl/AbC123?g_st=aw'), 'https://maps.app.goo.gl/AbC123?g_st=aw');
+  assert.equal(mapsUrl('https://google.com.evil.com/maps'), null);
+  assert.equal(parsePin('https://www.google.com/maps/place/Patna+College/data=!4m2!3m1!1s0x140d7ef4cbe1e381:0x775ba2c14e2ee345'), null);
 });

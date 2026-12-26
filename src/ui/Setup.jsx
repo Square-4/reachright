@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Upload, LoaderCircle, ArrowRight, LocateFixed, Search, ScanLine, MapPinned, Clock3, PencilLine } from 'lucide-react';
 import { ask } from '../client.js';
-import { parsePin } from '../../core/geo.js';
+import { parsePin, mapsUrl } from '../../core/geo.js';
 import { toMin, clock } from '../../core/planner.js';
 import { samples } from '../../core/samples.js';
 import Map from './Map.jsx';
@@ -66,9 +66,10 @@ export function Details({ draft, setDraft, onRun, onBack, preview, notice }) {
     if (!text.trim()) return;
     const p = parsePin(text);
     if (p) { put({ pin: p }); setPinMsg('Pin added.'); return; }
-    if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.)/.test(text.trim())) {
+    const url = mapsUrl(text);
+    if (url) {
       setBusy('pin');
-      try { const d = await ask({ action: 'link', url: text.trim() }); setDraft((x) => ({ ...x, pin: d.pin })); setPinMsg('Pin added.'); } catch (x) { setPinMsg(x.message); }
+      try { const d = await ask({ action: 'link', url }); setDraft((x) => ({ ...x, pin: d.pin })); setPinMsg('Pin added.'); } catch (x) { setPinMsg(x.message); }
       setBusy('');
     } else if (text.length > 8) setPinMsg('That does not look like a Google Maps link or two map numbers.');
   }
@@ -118,9 +119,9 @@ export function Details({ draft, setDraft, onRun, onBack, preview, notice }) {
           </div>
         </div>
         <fieldset><legend>The pin you were going to follow</legend>
-          <p className="small">Find your centre in Google Maps, tap Share and paste the link here, or tap the map. You can skip this for now.</p>
-          <div className="row"><input aria-label="Google Maps link" value={pinText} placeholder="Paste a Google Maps link" onChange={(x) => readPin(x.target.value)} />{pin && <button type="button" className="btn ghost" onClick={() => { put({ pin: null }); setPinText(''); setPinMsg(''); }}>Remove pin</button>}</div>
-          {pinMsg && <p className="small" role="status">{busy === 'pin' ? 'Opening the link…' : pinMsg}</p>}
+          <p className="small">In Google Maps, press and hold on your centre and copy the two numbers that appear. Paste them here. A Google Maps link also works if it holds the location, or you can tap the map below. You can skip this for now.</p>
+          <div className="row"><input aria-label="Map numbers or Google Maps link" value={pinText} placeholder="25.6114, 85.1250 or a link" onChange={(x) => readPin(x.target.value)} />{pin && <button type="button" className="btn ghost" onClick={() => { put({ pin: null }); setPinText(''); setPinMsg(''); }}>Remove pin</button>}</div>
+          {(pinMsg || busy === 'pin') && <p className={`pinmsg ${pin && !busy ? 'ok' : ''}`} role="status">{busy === 'pin' ? 'Opening the link…' : pinMsg}</p>}
           <Map start={start} pin={pin} height={260} onPick={(p) => { put({ pin: p }); setPinMsg('Pin placed on the map.'); }} />
         </fieldset>
         <div className="go"><button className="btn big" type="submit">Plan my exam day<ArrowRight /></button>{tried && Object.values(errs).some(Boolean) && <p className="error" role="alert">Fill in the marked details first.</p>}</div>
