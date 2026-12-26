@@ -1,0 +1,288 @@
+[
+ {
+  "name": "Patna Science College",
+  "city": "Patna",
+  "pin": "800005",
+  "state": "Bihar",
+  "parts": [
+   "Ashok Rajpath"
+  ]
+ },
+ {
+  "name": "Langat Singh College",
+  "city": "Muzaffarpur",
+  "pin": "842001",
+  "state": "Bihar",
+  "parts": [
+   "Kalambagh Road"
+  ]
+ },
+ {
+  "name": "IIT Kanpur",
+  "city": "Kanpur",
+  "pin": "208016",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Kalyanpur"
+  ]
+ },
+ {
+  "name": "Presidency University",
+  "city": "Kolkata",
+  "pin": "700073",
+  "state": "West Bengal",
+  "parts": [
+   "College Street"
+  ]
+ },
+ {
+  "name": "Jamia Millia Islamia",
+  "city": "New Delhi",
+  "pin": "110025",
+  "state": "Delhi",
+  "parts": [
+   "Jamia Nagar",
+   "Okhla"
+  ]
+ },
+ {
+  "name": "Banaras Hindu University",
+  "city": "Varanasi",
+  "pin": "221005",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Lanka"
+  ]
+ },
+ {
+  "name": "Loyola College",
+  "city": "Chennai",
+  "pin": "600034",
+  "state": "Tamil Nadu",
+  "parts": [
+   "Nungambakkam",
+   "Sterling Road"
+  ]
+ },
+ {
+  "name": "St. Xavier's College",
+  "city": "Mumbai",
+  "pin": "400001",
+  "state": "Maharashtra",
+  "parts": [
+   "Dhobi Talao",
+   "Mahapalika Marg"
+  ]
+ },
+ {
+  "name": "Fergusson College",
+  "city": "Pune",
+  "pin": "411004",
+  "state": "Maharashtra",
+  "parts": [
+   "Shivajinagar",
+   "Fergusson College Road"
+  ]
+ },
+ {
+  "name": "Christ University",
+  "city": "Bengaluru",
+  "pin": "560029",
+  "state": "Karnataka",
+  "parts": [
+   "Hosur Road"
+  ]
+ },
+ {
+  "name": "Miranda House",
+  "city": "Delhi",
+  "pin": "110007",
+  "state": "Delhi",
+  "parts": [
+   "Patel Chest Marg",
+   "Kamla Nagar"
+  ]
+ },
+ {
+  "name": "St. Xavier's College",
+  "city": "Ranchi",
+  "pin": "834001",
+  "state": "Jharkhand",
+  "parts": [
+   "Purulia Road"
+  ]
+ },
+ {
+  "name": "Cotton University",
+  "city": "Guwahati",
+  "pin": "781001",
+  "state": "Assam",
+  "parts": [
+   "Panbazar"
+  ]
+ },
+ {
+  "name": "Osmania University",
+  "city": "Hyderabad",
+  "pin": "500007",
+  "state": "Telangana",
+  "parts": [
+   "Amberpet",
+   "Tarnaka"
+  ]
+ },
+ {
+  "name": "Malaviya National Institute of Technology",
+  "city": "Jaipur",
+  "pin": "302017",
+  "state": "Rajasthan",
+  "parts": [
+   "Malviya Nagar",
+   "Jawahar Lal Nehru Marg"
+  ]
+ },
+ {
+  "name": "Utkal University",
+  "city": "Bhubaneswar",
+  "pin": "751004",
+  "state": "Odisha",
+  "parts": [
+   "Vani Vihar"
+  ]
+ },
+ {
+  "name": "Holkar Science College",
+  "city": "Indore",
+  "pin": "452001",
+  "state": "Madhya Pradesh",
+  "parts": [
+   "Bhawarkua",
+   "Agra Bombay Road"
+  ]
+ },
+ {
+  "name": "Maharaja Sayajirao University",
+  "city": "Vadodara",
+  "pin": "390002",
+  "state": "Gujarat",
+  "parts": [
+   "Pratapgunj",
+   "Sayajigunj"
+  ]
+ },
+ {
+  "name": "Panjab University",
+  "city": "Chandigarh",
+  "pin": "160014",
+  "state": "Chandigarh",
+  "parts": [
+   "Sector 14"
+  ]
+ },
+ {
+  "name": "NIT Patna",
+  "city": "Patna",
+  "pin": "800005",
+  "state": "Bihar",
+  "parts": [
+   "Ashok Rajpath",
+   "Mahendru"
+  ]
+ },
+ {
+  "name": "Madan Mohan Malaviya University of Technology",
+  "city": "Gorakhpur",
+  "pin": "273010",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Deoria Road",
+   "Kunraghat"
+  ]
+ },
+ {
+  "name": "University of Lucknow",
+  "city": "Lucknow",
+  "pin": "226007",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Babuganj",
+   "Hasanganj"
+  ]
+ },
+ {
+  "name": "Maharaja's College",
+  "city": "Ernakulam",
+  "pin": "682011",
+  "state": "Kerala",
+  "parts": [
+   "Park Avenue",
+   "Marine Drive"
+  ]
+ },
+ {
+  "name": "Visvesvaraya National Institute of Technology",
+  "city": "Nagpur",
+  "pin": "440010",
+  "state": "Maharashtra",
+  "parts": [
+   "South Ambazari Road",
+   "Bajaj Nagar"
+  ]
+ },
+ {
+  "name": "Dayalbagh Educational Institute",
+  "city": "Agra",
+  "pin": "282005",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Dayalbagh"
+  ]
+ },
+ {
+  "name": "Aligarh Muslim University",
+  "city": "Aligarh",
+  "pin": "202002",
+  "state": "Uttar Pradesh",
+  "parts": [
+   "Civil Lines"
+  ]
+ },
+ {
+  "name": "Gauhati Commerce College",
+  "city": "Guwahati",
+  "pin": "781021",
+  "state": "Assam",
+  "parts": [
+   "Chandmari"
+  ]
+ },
+ {
+  "name": "IIT Bombay",
+  "city": "Mumbai",
+  "pin": "400076",
+  "state": "Maharashtra",
+  "parts": [
+   "Powai"
+  ]
+ },
+ {
+  "name": "Anna University",
+  "city": "Chennai",
+  "pin": "600025",
+  "state": "Tamil Nadu",
+  "parts": [
+   "Guindy",
+   "Sardar Patel Road"
+  ]
+ },
+ {
+  "name": "NIT Warangal",
+  "city": "Warangal",
+  "pin": "506004",
+  "state": "Telangana",
+  "parts": [
+   "Kazipet",
+   "Hanamkonda"
+  ]
+ }
+]
