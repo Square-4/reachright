@@ -12,8 +12,8 @@ export function Home({ onFile, onSample, onManual, busy, error }) {
     <main className="home">
       <section className="hero">
         <div>
-          <h1>Reach your exam before the gate closes.</h1>
-          <p className="lead">Upload your admit card. The agent checks whether your map pin is really the right centre, then works back from the gate time and tells you when to leave.</p>
+          <h1>Is your map pin really your exam centre?</h1>
+          <p className="lead">Google Maps takes you to whatever pin you give it. ReachRight checks that pin against your admit card, then works back from the gate-closing time and tells you when to leave.</p>
           <div className={`drop ${over ? 'over' : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files[0] && !busy) onFile(e.dataTransfer.files[0]); }}>
             <button className="btn big" disabled={!!busy} onClick={() => input.current.click()}>{busy ? <LoaderCircle className="spin" /> : <Upload />}{busy || 'Upload admit card'}</button>

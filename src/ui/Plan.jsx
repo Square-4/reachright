@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CircleCheck, CircleX, TriangleAlert, LoaderCircle, Send, CalendarPlus, Share2, Play, Pause, Phone, CloudRain, CloudFog, Sun, RotateCcw, Info } from 'lucide-react';
+import { CircleCheck, CircleX, TriangleAlert, LoaderCircle, Send, CalendarPlus, Share2, Play, Pause, Phone, CloudRain, CloudFog, Sun, RotateCcw, Info, Navigation } from 'lucide-react';
 import { clock, span, makePlan, travelForward, baseMinutes, toMin, TRANSPORT } from '../../core/planner.js';
 import { rulesFor } from '../../core/rules.js';
 import { calendar, shareText } from '../../core/export.js';
@@ -22,9 +22,9 @@ function Board({ card, plan, check, busy }) {
   const a = plan.actual, tone = a ? { ok: '', tight: 'amber', danger: 'red', late: 'red' }[a.status] : '';
   return (
     <div className={`board ${tone}`}>
-      <span className="board-top">{a ? (a.status === 'late' ? 'You would be late' : `If you leave at ${clock(a.leaveAt)}`) : plan.dayBefore ? 'Travel the day before' : 'Leave by'}</span>
-      <strong>{a ? <><small>Reach </small>{clock(a.arrive)}</> : plan.dayBefore ? 'Go early' : clock(plan.leave)}</strong>
-      <p>{a ? (a.spare >= 0 ? `${span(a.spare)} before the gate closes` : `${span(-a.spare)} after the gate closes`) : plan.dayBefore ? `The same morning would mean leaving at ${clock(plan.leave)}` : <>{dayName(card.date)}, <Countdown date={card.date} minute={plan.leave} /></>}</p>
+      <span className="board-top">{a ? (a.status === 'late' ? 'You would be late' : `If you leave at ${clock(a.leaveAt)}`) : plan.dayBefore ? 'Travel' : 'Leave by'}</span>
+      <strong>{a ? <><small>Reach </small>{clock(a.arrive)}</> : plan.dayBefore ? 'The day before' : clock(plan.leave)}</strong>
+      <p>{a ? (a.spare >= 0 ? `${span(a.spare)} before the gate closes` : `${span(-a.spare)} after the gate closes`) : plan.dayBefore ? `Stay near the centre that night. Going the same morning would mean leaving at ${clock(plan.leave)}.` : <>{dayName(card.date)}, <Countdown date={card.date} minute={plan.leave} /></>}</p>
       <div className="board-row"><span>Gate closes<b>{clock(plan.gateClose)}</b></span><span>On the road<b>{span(plan.travel)}</b></span><span>Too late after<b>{clock(plan.latest)}</b></span></div>
       {check && check.status !== 'consistent' && <p className="board-note">{check.status === 'mismatch' ? 'Your pin looks wrong, so this is timed to the middle of your PIN area.' : check.status === 'nopin' ? 'No pin yet, so this is timed to the middle of your PIN area.' : 'Your centre’s location is not confirmed yet.'}</p>}
     </div>
@@ -37,18 +37,20 @@ const PIN = {
   consistent: ['ok', 'This pin fits your admit card', 'That is good evidence, not proof. Confirm it once before exam day.'],
   nopin: ['warn', 'You have not added a map pin', 'Add one so the agent can check it.'],
 };
-function PinCard({ check, card, suggestions, onUse, onEdit, busy }) {
+/** Google Maps is better at live traffic, so hand over to it once the pin has been checked. Never for a pin that failed. */
+const mapsLink = ({ start, pin, transport }) => `https://www.google.com/maps/dir/?api=1&origin=${start.lat},${start.lon}&destination=${pin.lat},${pin.lon}&travelmode=${{ bus: 'transit', bike: 'two-wheeler' }[transport] || 'driving'}`;
+function PinCard({ trip, check, card, suggestions, onUse, onEdit, busy }) {
   const [call, setCall] = useState(false);
   if (!check) return null;
   const [tone, title, sub] = PIN[check.status], list = check.status === 'consistent' ? [] : (suggestions || []).map((s, i) => ({ ...s, tag: String.fromCharCode(65 + i) }));
   const named = list.filter((s) => s.centre), around = list.filter((s) => !s.centre);
   return (
     <section className={`panel pin ${tone}`}>
-      <h2>{ICON[tone]}{title}</h2><p>{sub}</p>
+      <h2>{ICON[tone]}{title}</h2>{trip.planted && check.status === 'mismatch' && <p className="planted">This is a sample. We put this pin in the wrong place on purpose, and the agent caught it.</p>}<p>{sub}</p>
       {check.signals.length > 0 && <ul className="signals">{[...check.signals].sort((a, b) => 'bad warn info ok'.indexOf(a.level) - 'bad warn info ok'.indexOf(b.level)).map((s) => <li key={s.id} className={s.level}>{ICON[s.level]}{s.text}</li>)}</ul>}
       {named.length > 0 && <><h3>Could it be one of these?</h3><ul className="picks">{named.map((s) => <li key={s.name}><button disabled={busy} onClick={() => onUse(s)}><b>{s.tag}</b> {[s.name, s.detail].filter(Boolean).join(', ')}<i>Check this one</i></button></li>)}</ul></>}
       {named.length === 0 && around.length > 0 && <><h3>Where to look</h3><p>These are in the address on your card and near your PIN area. Search for the centre around them.</p><ul className="picks">{around.map((s) => <li key={s.name}><a href={`https://www.google.com/maps/search/${encodeURIComponent(card.centre)}/@${s.lat},${s.lon},16z`} target="_blank" rel="noreferrer"><b>{s.tag}</b> {s.name}<i>Look near here in Google Maps</i></a></li>)}</ul></>}
-      <div className="acts"><button className="btn ghost" onClick={onEdit} disabled={busy}>Change the pin</button><button className="btn ghost" aria-expanded={call} onClick={() => setCall(!call)}><Phone />What to say on a call</button></div>
+      <div className="acts">{trip.pin && ['consistent', 'unconfirmed'].includes(check.status) && <a className="btn" href={mapsLink(trip)} target="_blank" rel="noreferrer"><Navigation />Open this pin in Google Maps</a>}<button className="btn ghost" onClick={onEdit} disabled={busy}>Change the pin</button><button className="btn ghost" aria-expanded={call} onClick={() => setCall(!call)}><Phone />What to say on a call</button></div>
       {call && <p className="script">“Hello, I have {card.exam} on {dayName(card.date)}. My admit card says {card.centre}, {card.address}. Is this the exam centre? Which gate do candidates use, and what is a landmark nearby?”</p>}
     </section>
   );
@@ -131,7 +133,7 @@ export default function Plan({ draft, found, steps, model, chat, question, busy,
       <div className="layout">
         <div className="main">
           <Board card={card} plan={plan} check={check} busy={busy} />
-          <PinCard check={check} card={card} suggestions={suggestions} onUse={onUsePin} onEdit={onEdit} busy={busy} />
+          <PinCard trip={{ start: found.start || draft.start, pin: draft.pin, planted: draft.planted && draft.planted === draft.pin, transport: found.inputs?.transport || draft.transport }} check={check} card={card} suggestions={suggestions} onUse={onUsePin} onEdit={onEdit} busy={busy} />
           {(chat.length > 0 || !busy) && <Chat chat={chat} onSend={onSend} busy={busy} question={question} plan={plan} city={card.city} />}
           <Timeline plan={base} card={card} />
           {base && !base.dayBefore && route && <Replay key={`${base.leave}-${base.travel}`} plan={base} route={route} />}

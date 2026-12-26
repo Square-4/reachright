@@ -18,11 +18,11 @@ export default function App() {
     setPreview(image); setBusy('Reading your card…');
     try {
       const r = await ask({ action: 'read', image }), card = { ...EMPTY.card, ...r.card };
-      setDraft({ ...EMPTY, ...(sample ? { pin: sample.pin, start: sample.start, transport: sample.transport } : {}), card });
+      setDraft({ ...EMPTY, ...(sample ? { pin: sample.pin, start: sample.start, transport: sample.transport, planted: sample.planted ? sample.pin : null } : {}), card });
       setNotice(r.missing.length ? 'I could not read everything. Fill in the empty boxes from your card.' : 'I read these from your card. Fix anything that is wrong, because the plan depends on it.');
       setStage('details');
     } catch (e) {
-      setDraft(sample ? { pin: sample.pin, start: sample.start, transport: sample.transport, card: sample.card } : EMPTY);
+      setDraft(sample ? { pin: sample.pin, start: sample.start, transport: sample.transport, planted: sample.planted ? sample.pin : null, card: sample.card } : EMPTY);
       setNotice(sample ? 'The card reader is busy, so these are the sample’s own details.' : e.message); setStage('details');
     }
     setBusy('');

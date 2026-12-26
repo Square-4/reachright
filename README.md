@@ -11,6 +11,10 @@ ReachRight reads the admit card, doubts the map pin, works back from the gate-cl
 
 No admit card is needed. Three invented samples are on the first page.
 
+## Why not just use Google Maps?
+
+Use both. Google Maps is better at directions and live traffic, and ReachRight opens it for you once the pin has been checked. But Google Maps takes you to whatever pin you give it. It has never seen your admit card, so it cannot tell you that the pin is in the wrong place, that the gate closes before the exam starts, or that you should travel the day before.
+
 ## What the agent does
 
 1. **Reads the card** (photo, screenshot or PDF). The student checks the details before anything else happens.

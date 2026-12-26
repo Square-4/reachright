@@ -128,7 +128,7 @@ export async function run({ state, emit, message, history = [] }) {
     const key = plan.actual ? plan.actual.arrive : plan.leave;
     if (inventedTimes(clock(key), text).length) text = `${plan.actual ? `You would arrive about ${clock(key)}.` : plan.dayBefore ? 'Travel the day before.' : `Leave by ${clock(key)}.`} ${text}`;
   }
-  emit({ type: 'say', text: String(text || 'I could not work that out. Try saying it another way.').replace(/[*_#`]/g, '').trim() });
+  emit({ type: 'say', text: String(text || 'I could not work that out. Try saying it another way.').replace(/[*_#`]/g, '').trim().replace(/(^|[.!?]\s+)([a-z])/g, (m, gap, c) => gap + c.toUpperCase()) });
   emit({ type: 'done' });
 }
 const lastIndex = (log, n) => log.map((l) => l.name).lastIndexOf(n);
